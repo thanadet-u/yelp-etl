@@ -1,0 +1,32 @@
+services:
+  # Defines the PostgreSQL database service
+  db:
+    # Use the official PostgreSQL image, specifying version 17
+    image: postgres:17
+    
+    # Always restart the container if it stops, ensuring high availability
+    restart: always
+    
+    # Set environment variables for database initialization
+    # IMPORTANT: For production, use Docker secrets or a .env file to manage sensitive data.
+    environment:
+      POSTGRES_USER: user      # The default username for the database
+      POSTGRES_PASSWORD: password  # The password for the specified user
+      POSTGRES_DB: a1_db        # The name of the database to create on startup
+      
+    # Map port 5432 on the host to port 5432 in the container
+    # This allows you .to connect to the database from your local machine.
+    ports:
+      - "5432:5432"
+      
+    # Mount a named volume to persist database data
+    # This ensures that your data is not lost when the container is removed or recreated.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+# Defines the named volume used by the 'db' service
+volumes:
+  postgres_data:
+    # This declares the volume 'postgres_data'. Docker will manage its lifecycle.
+    # No driver is specified, so Docker will use the default 'local' driver.
+
