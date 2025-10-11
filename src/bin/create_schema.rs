@@ -18,32 +18,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let schema_file = "./sql/create_schema.sql";
 
     let ddl = fs::read_to_string(schema_file)?;
-    println!("{}", ddl);
+    // println!("{}", ddl);
     let mut client = connect_db::connect(connstr)?;
+    println!("Connected to database");
 
     client.batch_execute(&ddl)?;
-    println!("schema {}", schema_file);
+    println!("Created schema");
+    // println!("schema {}", schema_file);
     Ok(())
 }
-// use std::env;
-// use std::fs;
-// use de2025t1_a1_thanadet_u::connect_db;
-//
-// fn main() -> Result<(), Box<dyn std::error::Error>> {
-//     let connstr = "postgresql://user:password@localhost:5432/a1_db";
-//     let schema_file = "./sql/create_schema.sql";
-//
-//     let ddl = fs::read_to_string(schema_file)?;
-//     println!("DDL to execute: {}", ddl);
-//
-//     let mut client = connect_db::connect(connstr)?;
-//     println!("Connected to the database successfully.");
-//
-//     match client.batch_execute(&ddl) {
-//         Ok(_) => println!("Schema executed successfully."),
-//         Err(e) => eprintln!("Failed to execute schema: {}", e),
-//     }
-//
-//     println!("Schema file: {}", schema_file);
-//     Ok(())
-// }

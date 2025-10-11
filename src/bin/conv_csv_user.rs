@@ -97,7 +97,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         if count % 100_000 == 0 {
             wtr.flush()?;
-            println!("Converted {} rows...", count);
+            // println!("Converted {} rows...", count);
         }
     }
 
