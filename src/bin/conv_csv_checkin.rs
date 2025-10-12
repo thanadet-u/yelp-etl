@@ -8,15 +8,25 @@ struct CheckinJson {
     business_id: String,
     date: String,
 }
-
 fn format_date_array(date: String) -> String {
-    let dates: Vec<&str> = date.split(", ").collect();
-    let date_parts: Vec<&str> = dates.iter()
-        .map(|&date_time| &date_time[..10])
-        .collect();
-    date_parts.join(",")
-}
+    let date_array = if date.is_empty() {
+        "{}".to_string()
+    } else {
+        let dates: Vec<&str> = date
+            .split(',')
+            .map(|d| d.trim())
+            .filter_map(|d|d.split_whitespace().next())
+            .collect();
 
+        if dates.is_empty() {
+            "{}".to_string()
+        }
+        else {
+            format!("{{{}}}", dates.join(","))
+        }
+    };
+    date_array
+}
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = env::args().skip(1);
     let input = args
@@ -58,6 +68,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     wtr.flush()?;
-    println!("Conversion done: {} rows -> {} ", count, output);
+    println!("Conversion done: {} rows -> {}", count, output);
     Ok(())
 }
