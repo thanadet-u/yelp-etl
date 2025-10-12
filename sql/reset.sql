@@ -1,0 +1,7 @@
+SET search_path TO yelp;
+DROP TABLE IF EXISTS checkin;
+DROP TABLE IF EXISTS tip;
+DROP TABLE IF EXISTS review;
+DROP TABLE IF EXISTS "user";
+DROP TABLE IF EXISTS business;
+DROP SCHEMA IF EXISTS yelp cascade;
