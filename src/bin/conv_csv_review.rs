@@ -1,7 +1,8 @@
 use serde::Deserialize;
+use std::env;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::env;
+use std::time::Instant;
 
 #[derive(Debug, Deserialize)]
 struct ReviewJson {
@@ -28,12 +29,16 @@ fn format_date(date: Option<String>) -> String {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let total_start = Instant::now();
+    // println!("conv_csv_review");
     let mut args = env::args().skip(1);
-    let input = args.next().unwrap_or_else(|| "./Yelp-JSON/yelp_dataset/yelp_academic_dataset_review.json".into());
-    let output = args.next().unwrap_or_else(|| "./review.csv".into());
+    let input = args
+        .next()
+        .unwrap_or_else(|| "./Yelp-JSON/yelp_dataset/yelp_academic_dataset_review.json".into());
+    let output = args.next().unwrap_or_else(|| "./csv/review.csv".into());
 
-    println!("Input JSONL: {}", input);
-    println!("Output CSV:   {}", output);
+    // println!("Input JSONL: {}", input);
+    // println!("Output CSV:   {}", output);
 
     let infile = File::open(&input)?;
     let reader = BufReader::new(infile);
@@ -46,7 +51,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut count = 0usize;
     for line in reader.lines() {
         let line = line?;
-        if line.trim().is_empty() { continue; }
+        if line.trim().is_empty() {
+            continue;
+        }
 
         let r: ReviewJson = serde_json::from_str(&line)?;
 
@@ -71,6 +78,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     wtr.flush()?;
-    println!("Conversion done: {} rows -> {}", count, output);
+    // println!("Conversion done: {} rows -> {}", count, output);
+
+    println!("-conv_csv_review Total time: {:.2?}", total_start.elapsed());
     Ok(())
 }
