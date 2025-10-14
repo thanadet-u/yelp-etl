@@ -31,7 +31,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS "user"
     funny              INTEGER,
     cool               INTEGER,
     fans               INTEGER,
-    elite              TEXT,
+    elite              DATE[],
     average_stars      REAL,
     compliment_hot     INTEGER,
     compliment_more    INTEGER,
@@ -75,3 +75,4 @@ CREATE UNLOGGED TABLE IF NOT EXISTS tip
     business_id      TEXT, -- add FK later/validate later
     user_id          TEXT  -- add FK later/validate later
 ) WITH (oids = false);
+
