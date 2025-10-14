@@ -72,3 +72,6 @@ Yelp-JSON/
 /target
 
 .idea
+
+*.csv
+*.json
