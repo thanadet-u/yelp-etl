@@ -24,6 +24,18 @@ struct BusinessJson {
     hours: Option<Value>,
 }
 
+fn normalize_state(state: Option<String>) -> Option<String> {
+    state.and_then(|s| {
+        let trimmed = s.trim();
+        // Only keep states that are exactly 2 characters
+        if trimmed.len() == 2 {
+            Some(trimmed.to_uppercase()) // Also convert to uppercase for consistency
+        } else {
+            None // Filter out states that are not 2 characters
+        }
+    })
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total_start = Instant::now();
     // println!("conv_csv_business");
@@ -58,7 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             &utils::opt_to_string(b.name),
             &utils::opt_to_string(b.address),
             &utils::opt_to_string(b.city),
-            &utils::opt_to_string(b.state),
+            &utils::opt_to_string(normalize_state(b.state)),
             &utils::opt_to_string(b.postal_code),
             &utils::opt_to_string(b.latitude),
             &utils::opt_to_string(b.longitude),
