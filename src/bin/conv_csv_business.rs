@@ -4,6 +4,7 @@ use std::env;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::time::Instant;
+use de2025t1_a1_thanadet_u::utils;
 
 #[derive(Debug, Deserialize)]
 struct BusinessJson {
@@ -21,10 +22,6 @@ struct BusinessJson {
     attributes: Option<Value>,
     categories: Option<String>,
     hours: Option<Value>,
-}
-
-fn opt_to_string<T: ToString>(opt: Option<T>) -> String {
-    opt.map(|v| v.to_string()).unwrap_or_default()
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -56,21 +53,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let b: BusinessJson = serde_json::from_str(&line)?;
 
-        wtr.write_record(&[
+        wtr.write_record([
             &b.business_id,
-            &opt_to_string(b.name),
-            &opt_to_string(b.address),
-            &opt_to_string(b.city),
-            &opt_to_string(b.state),
-            &opt_to_string(b.postal_code),
-            &opt_to_string(b.latitude),
-            &opt_to_string(b.longitude),
-            &opt_to_string(b.stars),
-            &opt_to_string(b.review_count),
-            &opt_to_string(b.is_open),
-            &opt_to_string(b.attributes),
-            &opt_to_string(b.categories),
-            &opt_to_string(b.hours),
+            &utils::opt_to_string(b.name),
+            &utils::opt_to_string(b.address),
+            &utils::opt_to_string(b.city),
+            &utils::opt_to_string(b.state),
+            &utils::opt_to_string(b.postal_code),
+            &utils::opt_to_string(b.latitude),
+            &utils::opt_to_string(b.longitude),
+            &utils::opt_to_string(b.stars),
+            &utils::opt_to_string(b.review_count),
+            &utils::opt_to_string(b.is_open),
+            &utils::opt_to_string(b.attributes),
+            &utils::opt_to_string(b.categories),
+            &utils::opt_to_string(b.hours),
         ])?;
 
         count += 1;

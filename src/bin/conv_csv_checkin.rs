@@ -10,7 +10,8 @@ struct CheckinJson {
     date: String,
 }
 fn format_date_array(date: String) -> String {
-    let date_array = if date.is_empty() {
+    
+    if date.is_empty() {
         "{}".to_string()
     } else {
         let dates: Vec<&str> = date
@@ -24,8 +25,7 @@ fn format_date_array(date: String) -> String {
         } else {
             format!("{{{}}}", dates.join(","))
         }
-    };
-    date_array
+    }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total_start = Instant::now();
@@ -56,7 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let c: CheckinJson = serde_json::from_str(&line)?;
 
-        wtr.write_record(&[&c.business_id, &format_date_array(c.date)])?;
+        wtr.write_record([&c.business_id, &format_date_array(c.date)])?;
 
         count += 1;
 

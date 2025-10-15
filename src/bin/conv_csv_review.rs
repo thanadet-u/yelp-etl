@@ -3,6 +3,7 @@ use std::env;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::time::Instant;
+use de2025t1_a1_thanadet_u::utils;
 
 #[derive(Debug, Deserialize)]
 struct ReviewJson {
@@ -17,16 +18,7 @@ struct ReviewJson {
     cool: Option<i32>,
 }
 
-fn opt_to_string<T: ToString>(opt: Option<T>) -> String {
-    opt.map(|v| v.to_string()).unwrap_or_default()
-}
 
-fn format_date(date: Option<String>) -> String {
-    date.as_ref()
-        .and_then(|s| s.split_whitespace().next())
-        .map(str::to_string)
-        .unwrap_or_default()
-}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total_start = Instant::now();
@@ -57,16 +49,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let r: ReviewJson = serde_json::from_str(&line)?;
 
-        wtr.write_record(&[
+        wtr.write_record([
             &r.review_id,
             &r.user_id,
             &r.business_id,
-            &opt_to_string(r.stars),
-            &format_date(r.date),
-            &opt_to_string(r.text),
-            &opt_to_string(r.useful),
-            &opt_to_string(r.funny),
-            &opt_to_string(r.cool),
+            &utils::opt_to_string(r.stars),
+            &utils::format_date(r.date),
+            &utils::opt_to_string(r.text),
+            &utils::opt_to_string(r.useful),
+            &utils::opt_to_string(r.funny),
+            &utils::opt_to_string(r.cool),
         ])?;
 
         count += 1;

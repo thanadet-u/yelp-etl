@@ -3,6 +3,7 @@ use std::env;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::time::Instant;
+use de2025t1_a1_thanadet_u::utils;
 
 #[derive(Debug, Deserialize)]
 struct TipJson {
@@ -11,17 +12,6 @@ struct TipJson {
     compliment_count: Option<u32>,
     business_id: String,
     user_id: String,
-}
-
-fn opt_to_string<T: ToString>(opt: Option<T>) -> String {
-    opt.map(|v| v.to_string()).unwrap_or_default()
-}
-
-fn format_date(date: Option<String>) -> String {
-    date.as_ref()
-        .and_then(|s| s.split_whitespace().next())
-        .map(str::to_string)
-        .unwrap_or_default()
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -53,10 +43,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let t: TipJson = serde_json::from_str(&line)?;
 
-        wtr.write_record(&[
-            &opt_to_string(t.text),
-            &format_date(t.date),
-            &opt_to_string(t.compliment_count),
+        wtr.write_record([
+            &utils::opt_to_string(t.text),
+            &utils::format_date(t.date),
+            &utils::opt_to_string(t.compliment_count),
             &t.business_id,
             &t.user_id,
         ])?;

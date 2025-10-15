@@ -1,6 +1,6 @@
 use std::env;
 use std::fs;
-use de2025t1_a1_thanadet_u::connect_db;
+use de2025t1_a1_thanadet_u::utils;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 
@@ -9,7 +9,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let schema_file = args.next().unwrap_or_else(||"./sql/create_schema.sql".into());
 
     let ddl = fs::read_to_string(schema_file)?;
-    let mut client = connect_db::connect(&*connstr)?;
+    let mut client = utils::connect(&connstr)?;
     println!("Connected to database");
 
     client.batch_execute(&ddl)?;

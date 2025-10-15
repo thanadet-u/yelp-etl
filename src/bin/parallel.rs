@@ -5,7 +5,7 @@ use std::time::Instant;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Build
     let compile_status = Command::new("cargo")
-        .args(&["build", "--release"])
+        .args(["build", "--release"])
         .status()?;
     if !compile_status.success() {
         panic!("Cargo build failed");

@@ -1,6 +1,6 @@
 use std::env;
 use std::fs;
-use de2025t1_a1_thanadet_u::connect_db;
+use de2025t1_a1_thanadet_u::utils;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 
@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let sql_file = ccv.clone();
 
     let clean_constraint_validate = fs::read_to_string(ccv)?;
-    let mut client = connect_db::connect(&*connstr)?;
+    let mut client = utils::connect(connstr)?;
     // println!("Connected to database");
 
     client.batch_execute(&clean_constraint_validate)?;
