@@ -55,7 +55,6 @@ fn normalize_elite_as_years(raw: Option<String>) -> Vec<String> {
                     // Check if this is part of a duplicate pattern like "20,20"
                     if let Some(ref prev) = prev_year
                         && prev == &cleaned_year {
-                            // Skip this duplicate - it's likely part of "20,20" pattern
                             continue;
                         }
 

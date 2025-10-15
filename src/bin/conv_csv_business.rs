@@ -35,6 +35,12 @@ fn normalize_state(state: Option<String>) -> Option<String> {
         }
     })
 }
+fn is_empty_field(field: &Option<String>) -> bool {
+    match field {
+        Some(s) => s.trim().is_empty(),
+        None => true,
+    }
+}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total_start = Instant::now();
@@ -64,6 +70,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
 
         let b: BusinessJson = serde_json::from_str(&line)?;
+        if is_empty_field(&b.name) || is_empty_field(&b.address) || is_empty_field(&b.city) {
+            continue; // Skip this record
+        }
 
         wtr.write_record([
             &b.business_id,

@@ -1,14 +1,22 @@
+SET search_path TO yelp;
+DROP TABLE IF EXISTS checkin;
+DROP TABLE IF EXISTS tip;
+DROP TABLE IF EXISTS review;
+DROP TABLE IF EXISTS "user";
+DROP TABLE IF EXISTS business;
+DROP TABLE IF EXISTS elite_year;
+DROP SCHEMA IF EXISTS yelp cascade;
+
 CREATE SCHEMA IF NOT EXISTS yelp;
 SET search_path = yelp;
 
-
-CREATE UNLOGGED TABLE IF NOT EXISTS business
+CREATE TABLE IF NOT EXISTS business
 (
     business_id  TEXT PRIMARY KEY,
     name         TEXT,
     address      TEXT,
     city         TEXT,
-    state        VARCHAR,
+    state        VARCHAR(2),
     postal_code  TEXT,
     latitude     DOUBLE PRECISION,
     longitude    DOUBLE PRECISION,
@@ -20,7 +28,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS business
     hours        JSONB
 ) WITH (oids = false);
 
-CREATE UNLOGGED TABLE IF NOT EXISTS "user"
+CREATE TABLE IF NOT EXISTS "user"
 (
     user_id            TEXT PRIMARY KEY,
     name               TEXT,
@@ -31,7 +39,6 @@ CREATE UNLOGGED TABLE IF NOT EXISTS "user"
     funny              INTEGER,
     cool               INTEGER,
     fans               INTEGER,
-    elite              DATE[],
     average_stars      REAL,
     compliment_hot     INTEGER,
     compliment_more    INTEGER,
@@ -46,7 +53,14 @@ CREATE UNLOGGED TABLE IF NOT EXISTS "user"
     compliment_photos  INTEGER
 ) WITH (oids = false);
 
-CREATE UNLOGGED TABLE IF NOT EXISTS review
+CREATE TABLE IF NOT EXISTS elite_year
+(
+    user_id TEXT,
+    year    INTEGER,
+    PRIMARY KEY (user_id, year)
+) WITH (oids = false);
+
+CREATE TABLE IF NOT EXISTS review
 (
     review_id   TEXT PRIMARY KEY,
     user_id     TEXT, -- add FK later/validate later
@@ -59,14 +73,14 @@ CREATE UNLOGGED TABLE IF NOT EXISTS review
     cool        INTEGER
 ) WITH (oids = false);
 
-CREATE UNLOGGED TABLE IF NOT EXISTS checkin
+CREATE TABLE IF NOT EXISTS checkin
 (
     checkin_id  SERIAL PRIMARY KEY,
     business_id TEXT, -- add FK later/validate later
     date        DATE[]
 ) WITH (oids = false);
 
-CREATE UNLOGGED TABLE IF NOT EXISTS tip
+CREATE TABLE IF NOT EXISTS tip
 (
     id               SERIAL PRIMARY KEY,
     text             TEXT,
@@ -75,4 +89,3 @@ CREATE UNLOGGED TABLE IF NOT EXISTS tip
     business_id      TEXT, -- add FK later/validate later
     user_id          TEXT  -- add FK later/validate later
 ) WITH (oids = false);
-

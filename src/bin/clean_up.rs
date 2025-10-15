@@ -11,8 +11,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let ddl = fs::read_to_string(schema_file)?;
     let mut client = utils::connect(&connstr)?;
     // println!("Connected to database");
-
+    let start_time = std::time::Instant::now();
     client.batch_execute(&ddl)?;
-    println!("cleaned data");
+    println!("---clean_up time taken: {:.2?}", start_time.elapsed());
     Ok(())
 }

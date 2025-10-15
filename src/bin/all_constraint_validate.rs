@@ -5,7 +5,7 @@ use std::thread;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 
-    let files = vec!["./sql/checkin_cv.sql", "./sql/review_cv.sql","./sql/tip_cv.sql"];
+    let files = vec!["./sql/cv/checkin_cv.sql", "./sql/cv/review_cv.sql","./sql/cv/tip_cv.sql"];
 
     // let import_start = Instant::now();
     // For each type, spawn a thread to run conv_csv_* then load_csv_*
