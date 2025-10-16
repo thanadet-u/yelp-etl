@@ -1,0 +1,28 @@
+-- SET search_path TO yelp;
+--
+-- -- create indexes in fk, for joins and validate
+-- CREATE INDEX idx_review_business_fk ON review(business_id);
+-- CREATE INDEX idx_review_user_fk ON review(user_id);
+-- CREATE INDEX idx_checkin_business_fk ON checkin(business_id);
+-- CREATE INDEX idx_tip_business_fk ON tip(business_id);
+-- CREATE INDEX idx_tip_user_fk ON tip(user_id);
+--
+-- -- business
+-- CREATE INDEX idx_business_location ON business(city, state);
+-- CREATE INDEX idx_business_stars_review_count ON business(stars, review_count);
+-- CREATE INDEX idx_business_name ON business(name);
+-- -- user
+-- CREATE INDEX idx_user_review_count ON "user"(review_count);
+-- CREATE INDEX idx_user_average_stars ON "user"(average_stars);
+-- -- review
+-- CREATE INDEX idx_review_business_id ON review(business_id);
+-- CREATE INDEX idx_review_user_id ON review(user_id);
+-- CREATE INDEX idx_review_date ON review(date);
+-- CREATE INDEX idx_review_stars ON review(stars);
+-- -- checkin
+-- CREATE INDEX idx_checkin_business_id ON checkin(business_id);
+-- -- tip
+-- CREATE INDEX idx_tip_business_id ON tip(business_id);
+-- CREATE INDEX idx_tip_user_id ON tip(user_id);
+-- CREATE INDEX idx_tip_date ON tip(date);
+-- CREATE INDEX idx_tip_compliment_count ON tip(compliment_count);

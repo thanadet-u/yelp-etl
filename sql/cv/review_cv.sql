@@ -1,5 +1,5 @@
 SET search_path TO yelp;
-SET WORK_MEM = '64MB';
+SET WORK_MEM = '128MB';
 
 ALTER TABLE review
     ADD CONSTRAINT fk_review_business

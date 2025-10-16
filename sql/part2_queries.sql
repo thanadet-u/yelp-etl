@@ -26,8 +26,6 @@ $$ LANGUAGE sql;
 -------------------------------------------------------------
 
 
-
-
 CREATE OR REPLACE FUNCTION still_there(state_code VARCHAR)
     RETURNS TABLE
             (
@@ -58,8 +56,6 @@ $$ LANGUAGE sql;
 -------------------------------------------------------------
 
 
-
-
 CREATE OR REPLACE FUNCTION average_rating(u_id TEXT)
     RETURNS TABLE
             (
@@ -79,8 +75,6 @@ $$ LANGUAGE sql;
 
 -- SELECT * FROM average_rating('qVc8ODYU5SZjKXVBgXdI7w');
 -------------------------------------------------------------
-
-
 
 
 CREATE OR REPLACE FUNCTION topBusiness_in_city(
@@ -134,8 +128,6 @@ $$;
 -----
 -- SELECT * FROM topBusiness_in_city('Philadelphia', 5,5);
 -------------------------------------------------------------
-
-
 
 
 CREATE OR REPLACE FUNCTION high_fives(

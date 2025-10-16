@@ -3,6 +3,7 @@ services:
   db:
     # Use the official PostgreSQL image, specifying version 17
     image: postgres:17
+    shm_size: 2gb
     
     # Always restart the container if it stops, ensuring high availability
     restart: always
@@ -23,7 +24,15 @@ services:
     # This ensures that your data is not lost when the container is removed or recreated.
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # - ./csv:/csv
 
+    # command: >
+    #     postgres
+    #     -c max_wal_size=4GB
+    #     -c maintenance_work_mem=4GB
+    #     -c max_parallel_maintenance_workers=16
+    #     -c shared_buffers=6GB
+    #     -c work_mem=64MB
 # Defines the named volume used by the 'db' service
 volumes:
   postgres_data:

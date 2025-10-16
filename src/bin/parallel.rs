@@ -69,7 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let import_end = import_start.elapsed();
     println!("[IMPORT] total time: {:.2?}", import_end);
-    
+
     let make_index_start = Instant::now();
     let make_index_status = Command::new("./target/release/make_index").status()?;
     if !make_index_status.success() {

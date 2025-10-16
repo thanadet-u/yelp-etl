@@ -5,7 +5,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let files = vec![
         "./sql/index/business_index.sql",
         "./sql/index/review_index.sql",
-        "./sql/index/elite_year_index.sql",
         "./sql/index/tip_index.sql",
     ];
 

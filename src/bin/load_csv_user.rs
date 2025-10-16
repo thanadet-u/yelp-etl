@@ -25,7 +25,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut sink = client.copy_in(copy_sql)?;
     // println!("COPY started");
 
-    let mut csv_file = BufReader::with_capacity(1024 * 1024, File::open(&csv_path)?);
+    let mut csv_file = BufReader::with_capacity(4 *1024 * 1024, File::open(&csv_path)?);
 
     copy(&mut csv_file, &mut sink)?;
 
