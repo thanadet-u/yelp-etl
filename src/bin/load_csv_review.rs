@@ -1,35 +1,105 @@
 use std::fs::File;
 use std::io::{BufReader, copy};
+use std::thread;
 use std::env;
-use de2025t1_a1_thanadet_u::utils;
+use std::sync::Arc;
+use de2025t1_a1_thanadet_u::utils; // your helper for postgres::Client
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let start_time = std::time::Instant::now();
-    // println!("load_csv_review");
+
     let mut args = env::args().skip(1);
-    let csv_path = args.next().unwrap_or_else(|| "./csv/review.csv".into());
+    let base_path = args.next().unwrap_or_else(|| "./csv/review_chunk".into());
     let connstr = args.next().unwrap_or_else(|| "postgresql://user:password@localhost:5432/a1_db".into());
-    let copy_sql = args.next().unwrap_or_else(|| "\
+
+    let copy_sql = "\
         COPY yelp.review \
         (review_id, user_id, business_id, stars, date, text, useful, funny, cool) \
-        FROM STDIN WITH (FORMAT csv, NULL '')".into());
+        FROM STDIN WITH (FORMAT csv, NULL '')";
 
-    // println!("CSV file: {}", csv_path);
-    // println!("DB conn:  {}", connstr);
+    // Collect chunk files
+    let mut chunk_files = Vec::new();
+    for idx in 0.. {
+        let path = format!("{}_{}.csv", base_path, format!("{:03}", idx));
+        if std::path::Path::new(&path).exists() {
+            chunk_files.push(path);
+        } else {
+            break;
+        }
+    }
 
-    let mut client = utils::connect(&connstr)?;
-    // println!("Connected to DB.");
+    println!("Found {} chunks", chunk_files.len());
 
-    let mut sink = client.copy_in(&copy_sql)?;
-    // println!("COPY started.");
+    let n_threads = 8;
+    let connstr = Arc::new(connstr);
+    let copy_sql = Arc::new(copy_sql.to_string());
 
-    let mut csv_file = BufReader::with_capacity(4 * 1024 * 1024, File::open(&csv_path)?);
+    let mut handles: Vec<std::thread::JoinHandle<()>> = Vec::new();
 
-    copy(&mut csv_file, &mut sink)?;
+    for (i, chunk_path) in chunk_files.into_iter().enumerate() {
+        // throttle to n_threads
+        while handles.len() >= n_threads {
+            let h = handles.remove(0);
+            h.join().unwrap();
+        }
 
-    sink.finish()?;
+        let connstr = connstr.clone();
+        let copy_sql = copy_sql.clone();
 
-    // println!("COPY finished");
-    println!("--load_csv_review time taken: {:.2?}", start_time.elapsed());
+        let handle = thread::spawn(move || {
+            println!("🚀 Loading chunk {i}: {chunk_path}");
+            let mut client = utils::connect(&connstr).expect("connect failed");
+
+            let mut sink = client.copy_in(copy_sql.as_str()).expect("copy_in failed");
+            let mut csv_file = BufReader::with_capacity(1 * 1024 * 1024, File::open(&chunk_path).expect("open failed"));
+            copy(&mut csv_file, &mut sink).expect("copy failed");
+            sink.finish().expect("finish failed");
+
+            println!("✅ Finished {chunk_path}");
+        });
+
+        handles.push(handle);
+    }
+
+    for h in handles {
+        h.join().unwrap();
+    }
+
+    println!("--parallel load total time: {:.2?}", start_time.elapsed());
     Ok(())
 }
+// use std::fs::File;
+// use std::io::{BufReader, copy};
+// use std::env;
+// use de2025t1_a1_thanadet_u::utils;
+//
+// fn main() -> Result<(), Box<dyn std::error::Error>> {
+//     let start_time = std::time::Instant::now();
+//     // println!("load_csv_review");
+//     let mut args = env::args().skip(1);
+//     let csv_path = args.next().unwrap_or_else(|| "./csv/review.csv".into());
+//     let connstr = args.next().unwrap_or_else(|| "postgresql://user:password@localhost:5432/a1_db".into());
+//     let copy_sql = args.next().unwrap_or_else(|| "\
+//         COPY yelp.review \
+//         (review_id, user_id, business_id, stars, date, text, useful, funny, cool) \
+//         FROM STDIN WITH (FORMAT csv, NULL '')".into());
+//
+//     // println!("CSV file: {}", csv_path);
+//     // println!("DB conn:  {}", connstr);
+//
+//     let mut client = utils::connect(&connstr)?;
+//     // println!("Connected to DB.");
+//
+//     let mut sink = client.copy_in(&copy_sql)?;
+//     // println!("COPY started.");
+//
+//     let mut csv_file = BufReader::with_capacity(4 * 1024 * 1024, File::open(&csv_path)?);
+//
+//     copy(&mut csv_file, &mut sink)?;
+//
+//     sink.finish()?;
+//
+//     // println!("COPY finished");
+//     println!("--load_csv_review time taken: {:.2?}", start_time.elapsed());
+//     Ok(())
+// }
